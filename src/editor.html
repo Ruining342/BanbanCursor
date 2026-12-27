@@ -1,0 +1,86 @@
+﻿<style>
+#customize{padding:10px 17px;background:#973e69;color:#fff;gap:6px;display:flex;align-items:center;border-radius:24px;font-weight:bold;font-size:14px;white-space:nowrap}
+#customize svg{width:17px;height:17px}
+#studio{padding:0;border:0;background:#fffafc;color:#372735;border-radius:25px;width:min(880px,96vw);max-height:94dvh;box-shadow:0 24px 100px #24152835;overflow:auto}
+#studio::backdrop{background:#24162966;backdrop-filter:blur(7px)}
+#studio button{font-size:13px;cursor:pointer}#studio button:disabled{cursor:default;opacity:.45}
+#studio h2{font-size:22px}#studio h3{font-size:14px;margin:0 0 8px}
+#studio p{font-size:13px;line-height:1.7;color:#796974;margin:6px 0 12px}
+.edtop,.edfoot,.tbox,.inline,.modes{display:flex;align-items:center;gap:10px}
+.edtop,.edfoot{justify-content:space-between;padding:18px 25px}
+.edtop{border-bottom:1px solid #f1e3e9;background:white}
+.edtop small{font-size:12px;letter-spacing:.6px;color:#8c7684;margin-left:10px}
+#dismiss{background:#f6eff3;width:32px;height:32px;border-radius:50%;font-size:21px!important}
+.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr);gap:24px;padding:22px 25px}
+.modes{background:#f2e9ee;border-radius:13px;padding:4px;gap:3px;margin-bottom:18px}
+.modes button{flex:1;height:36px;white-space:nowrap;border-radius:10px;color:#755970}
+.modes button[aria-selected=true]{background:white;color:#9a3866;font-weight:bold;box-shadow:0 1px 6px #52143312}
+#dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;background:white;border:1.5px dashed #d3a0b8;border-radius:16px;min-height:103px;width:100%;gap:6px;color:#a23d70}
+#dropzone:hover,#dropzone.over{background:#fff0f6}
+#dropzone small{color:#917988;font-size:12px}
+#edmsg{font-size:12px;line-height:1.6;min-height:22px;margin:9px 0;word-break:break-all;color:#735464}
+#edmsg.bad{color:#b02448}
+#poseSlots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#poseSlots button{display:grid;font-size:12px;text-align:center;justify-items:center;background:white;border:1px solid #eddfe8;border-radius:10px;padding:6px;gap:3px}
+#poseSlots canvas{width:44px;height:44px}
+#poseSlots button.filled{border-color:#b5628b;background:#fff3f8}
+#photoPanel label{display:flex;align-items:center;gap:12px;font-size:13px;padding:7px 4px}
+#photoPanel input{flex:1;accent-color:#ae4575}
+#viewport{display:block;width:100%;aspect-ratio:1;border-radius:19px;background:radial-gradient(#dcd2d8 .9px,transparent .95px) center/18px 18px,linear-gradient(130deg,#fce8f0,#f3effa);touch-action:none}
+#viewport.dark{background:radial-gradient(#ffffff1e .9px,transparent .95px) center/18px 18px,#3b3349}
+.tbox{justify-content:space-between;margin:10px 0}
+#previewMode{font:inherit;font-size:13px;background:white;padding:7px 12px;border-radius:10px;border:1px solid #eddfe8}
+.edfoot .inline{flex-wrap:wrap}.edfoot{background:white;border-top:1px solid #f1e3e9;flex-wrap:wrap}
+.edbutton{padding:9px 13px;border-radius:11px;background:white;border:1px solid #e8d3e0;white-space:nowrap}
+.edbutton:hover{border-color:#9e5075}
+#applyRole{background:#963e6b;color:white;border-color:#963e6b;font-weight:bold;padding:10px 22px}
+#stdRole,#clearSaved,.txtbtn{color:#9c416d;text-decoration:underline;text-underline-offset:4px}
+#studio details{border-top:1px solid #eddee6;padding-top:12px;font-size:13px;line-height:1.7;margin-top:12px}
+#studio summary{cursor:pointer;color:#904362;font-weight:600}
+#studio [hidden]{display:none}
+#assist{position:absolute;top:90px;left:50%;transform:translateX(-50%);border-radius:15px;background:#493247;color:white;z-index:13;padding:11px 18px;max-width:94vw;white-space:normal;pointer-events:none}
+@media(max-width:840px){.right{gap:9px}#size{width:74px}.edtop small{display:none}}
+@media(max-width:760px){
+ #studio{border-radius:18px;width:96vw}#size{display:none}#customize{font-size:12px;padding:8px 10px}#customize svg{display:none}.right{gap:5px}.brand canvas{width:27px}
+ .workspace{grid-template-columns:minmax(0,1fr);gap:14px;padding:13px 15px}.edtop,.edfoot{padding:12px 15px}.edtop h2{font-size:18px!important}
+ #viewport{width:min(100%,225px);margin:auto}.edfoot{position:sticky;bottom:0;gap:9px}.edfoot .inline{flex-wrap:wrap}.modes button{height:33px}
+ .edfoot #applyRole{padding:10px 15px}#studio p{font-size:12px}#dropzone{min-height:80px}#studio button{font-size:12px}
+}
+@media(max-width:520px){#guide{display:none}.toggles button{font-size:0;gap:0}.toggles i{width:15px;height:15px}.brand small{display:none}.brand{font-size:13px}.right{gap:4px}header{padding:12px 9px}#pause{padding:8px}#pause:before{display:none}}
+</style>
+<div id="assist" role="status" hidden></div>
+<dialog id="studio" aria-labelledby="edtitle">
+<div class="edtop"><div class="inline"><h2 id="edtitle">自定义角色</h2><small>仅在本机处理，不上传服务器</small></div><button id="dismiss" aria-label="关闭编辑器">×</button></div>
+<div class="workspace">
+<div>
+<div class="modes" role="tablist" aria-label="导入方式"><button role="tab" aria-selected="true">照片头像</button><button role="tab" aria-selected="false">全身立绘</button><button role="tab" aria-selected="false">完整图集</button></div>
+<h3 id="modeTitle"></h3><p id="modeHint"></p>
+<button id="dropzone"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><b id="dropTitle">选择图片，或拖到这里</b><small id="limits"></small></button>
+<input id="roleFile" type="file" hidden accept="image/png,image/jpeg">
+<div id="edmsg" role="status"></div>
+<div id="photoPanel">
+<label>缩放<input id="cropZoom" type="range" min="100" max="300" value="100"></label>
+<label>水平<input id="cropX" type="range" min="0" max="100" value="50"></label>
+<label>垂直<input id="cropY" type="range" min="0" max="100" value="50"></label>
+</div>
+<div id="posePanel" hidden>
+<h3>补充动作 <span style="font-weight:400;color:#9c7e92">· 可选，优先补齐左右脚</span></h3>
+<div id="poseSlots"></div>
+<p>按格选择透明 PNG。姿势不足时会复用站姿，所有图保持同一人物和衣着。<button id="resetPoses" class="txtbtn">清空补图</button></p>
+</div>
+<div id="sheetPanel" hidden>
+<div class="inline"><button class="edbutton" id="template">下载空白参考格</button><button class="edbutton" id="sample">下载小猫娘 Cosplay图集</button></div>
+<p>每格 256 × 256，人物居中，脚底对齐 y=232。参考格中的标注和底色要在导出前隐藏。</p></div>
+<details><summary>如何准备高质量的人物参考图？</summary>
+<p>如需另行绘制二次元形象，建议先准备 4 张同一人物的照片：正脸、45° 半身、正面全身、侧面全身。长发、背饰或复杂服装可加背面全身和细节图。使用自然光，同一发型和服装，避开美颜、大遮挡和多人合照。参考照片用于绘制，无法直接充当逐帧动画。</p>
+<p>本工具接受已完成的照片、透明立绘或图集。只使用自己或已获许可的图片。原图不会传到外部，应用后浏览器会尝试在本地保存一份角色图集。</p></details>
+</div>
+<div>
+<canvas id="viewport" width="520" height="520" aria-label="角色预览"></canvas>
+<div class="tbox"><select id="previewMode" aria-label="预览动作"><option value="0">站立</option><option value="3">行走</option><option value="16">奔跑</option><option value="6">点按</option><option value="13">跳跃</option><option value="19">坐下</option><option value="10">睡觉</option></select><button id="backdrop" class="edbutton">切换深浅背景</button></div>
+<p id="shownRole">当前角色预览</p><p>在 Windows 使用时，导出 PNG，再到托盘右键菜单的「自定义角色」中选择「完整动作图集」。</p>
+</div></div>
+<div class="edfoot">
+<div class="inline"><button id="stdRole" class="txtbtn">小猫娘 Cosplay</button><button id="originalPhoto" class="txtbtn">原照头像</button><button class="edbutton" id="savedRole">上次保存</button><button id="clearSaved" class="txtbtn">清除副本</button></div>
+<div class="inline"><button class="edbutton" id="exportRole">导出角色 PNG</button><button class="edbutton" id="applyRole" disabled>应用到光标</button></div>
+</div></dialog>
